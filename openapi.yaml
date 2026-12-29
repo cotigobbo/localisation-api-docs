@@ -1,0 +1,81 @@
+
+openapi: 3.1.0
+
+info:
+  title: Localisation API
+  version: 1.0.0
+  description: A fictional API for retrieving translations.
+
+paths:
+  /translations/{language}:
+    get:
+      summary: Retrieve translations by language
+
+      parameters:
+        - name: language
+          in: path
+          required: true
+          description: Language code for the requested translations.
+          schema:
+            type: string
+            schema:
+              type: string
+              examples:
+               - es
+
+
+      responses:
+        '200':
+          description: Translations retrieved successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TranslationResponse'           
+              examples:
+                spanish:
+                  summary: Spanish translations
+                  value:
+                    language: es
+                    translations:
+                      welcome: Bienvenido
+                      goodbye: Adiós
+
+        
+        '404':
+          description: No translations found for the requested language.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                languageNotFound:
+                  summary: Unsupported language
+                  value:
+                    error: Language not found
+                    language: xx
+
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      required:
+        - error
+        - language
+      properties:
+        error:
+          type: string
+        language:
+          type: string
+    TranslationResponse:
+      type: object
+      required:
+        - language
+        - translations
+      properties:
+        language:
+          type: string
+        translations:
+          type: object
+          additionalProperties:
+            type: string
+
